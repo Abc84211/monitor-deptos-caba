@@ -784,12 +784,86 @@ def _scrape_lista(http, entradas, etiqueta, prefijo_portal, headers_extra=None):
 # ---------------------------------------------------------------------------
 # 4) Roomix
 # ---------------------------------------------------------------------------
+# Roomix agrega avisos de Zonaprop, Argenprop e inmobiliarias. Sus páginas de búsqueda
+# (/buscar/, permitidas en su robots.txt) traen los resultados como JSON ("initialResults")
+# dentro del streaming de Next.js, ordenados por publicación más reciente.
+NEXT_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
+
+
+def _roomix_resultados(html: str):
+    partes = []
+    for m in NEXT_PUSH_RE.finditer(html):
+        try:
+            partes.append(json.loads(f'"{m.group(1)}"'))
+        except ValueError:
+            continue
+    blob = "".join(partes)
+    marca = '"initialResults":'
+    i = blob.find(marca)
+    if i < 0:
+        return []
+    datos, _ = json.JSONDecoder().raw_decode(blob, i + len(marca))
+    return datos if isinstance(datos, list) else []
+
+
+def _roomix_barrio(http, barrio, url):
+    html = http.get(url, modo="stealth", referer="https://roomix.ai/")
+    res = []
+    for it in _roomix_resultados(html):
+        if (it.get("operation_type") or "alquiler") != "alquiler":
+            continue
+        ubicacion = f"{it.get('location_city') or ''} {it.get('location_address') or ''}"
+        # la búsqueda por barrio incluye barrios vecinos (ej. Belgrano en Coghlan): solo los objetivo
+        barrio_real = detectar_barrio(it.get("location_city") or "") or detectar_barrio(ubicacion)
+        if not barrio_real:
+            continue
+        moneda = "US$" if (it.get("currency") or "").upper() == "USD" else "$"
+        expensas = it.get("expenses")
+        slug = it.get("slug") or ""
+        if not slug:
+            continue
+        detalles = " · ".join(filter(None, [
+            f"{it.get('rooms')} ambientes" if it.get("rooms") else "",
+            f"{it.get('total_area_m2')} m2" if it.get("total_area_m2") else "",
+            it.get("property_type") or "",
+        ]))
+        res.append(Listing(
+            portal="Roomix", id=str(it.get("id") or slug), url=f"https://roomix.ai/propiedad/{slug}",
+            titulo=it.get("title") or "", barrio=barrio_real,
+            precio=f"{moneda} {_fmt_num(it.get('price'))}" if it.get("price") else "",
+            expensas=f"$ {_fmt_num(expensas)}" if expensas else "",
+            direccion=it.get("location_address") or "", descripcion=detalles,
+            prefiltrado_portal=True, modo_http="stealth", referer=url,
+        ))
+    return res
+
+
 def scrape_roomix(http: HttpClient):
-    headers = {}
-    auth = os.getenv("ROOMIX_AUTH", "").strip()
-    if auth:
-        headers["Authorization"] = auth
-    return _scrape_lista(http, config.ROOMIX_URLS, "Roomix", "Roomix", headers)
+    res = []
+    if config.ROOMIX_BARRIO_URLS:
+        res.extend(_por_barrio("Roomix", config.ROOMIX_BARRIO_URLS, lambda b, u: _roomix_barrio(http, b, u)))
+    if config.ROOMIX_URLS:
+        headers = {}
+        auth = os.getenv("ROOMIX_AUTH", "").strip()
+        if auth:
+            headers["Authorization"] = auth
+        res.extend(_scrape_lista(http, config.ROOMIX_URLS, "Roomix (extra)", "Roomix", headers))
+    return _dedupe(res)
+
+
+def _texto_ficha_roomix(soup) -> str:
+    """En la ficha de Roomix: desde 'Características principales' hasta antes de las secciones de otras propiedades."""
+    texto = _texto(soup.find("main") or soup.body or soup)
+    inicio = texto.find("Características principales")
+    if inicio < 0:
+        return ""
+    texto = texto[inicio:inicio + 6000]
+    for fin in ("Propiedades similares", "Otras propiedades", "También te puede interesar",
+                "Preguntas frecuentes", "Ver más propiedades", "Propiedades cercanas"):
+        j = texto.find(fin)
+        if j > 0:
+            texto = texto[:j]
+    return texto
 
 
 # ---------------------------------------------------------------------------
@@ -828,6 +902,13 @@ def enriquecer_detalle(http: HttpClient, item: Listing) -> None:
         return
     html = http.get(item.url, modo=item.modo_http, referer=item.referer or None)
     soup = BeautifulSoup(html, "lxml")
+    if "roomix.ai" in item.url:
+        texto = _texto_ficha_roomix(soup)
+        if texto:
+            item.descripcion = f"{item.descripcion} | {texto}".strip(" |")[:10000]
+            if not item.expensas:
+                item.expensas = extraer_expensas(texto)
+            return
     partes = []
     for sc in soup.find_all("script", type="application/ld+json"):
         try:

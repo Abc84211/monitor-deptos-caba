@@ -78,9 +78,13 @@ ZONAPROP_URLS = {b: ZONAPROP_URL_TEMPLATE.format(slug=d["slug"]) for b, d in BAR
 # Si el endpoint pide token, guardalo en el secret ROOMIX_AUTH
 # (se manda como header Authorization).
 # ---------------------------------------------------------------------------
+# Búsquedas por barrio (Roomix agrega Zonaprop + Argenprop + inmobiliarias):
+ROOMIX_URL_TEMPLATE = "https://roomix.ai/buscar/alquilar/departamentos/en-{slug}"
+ROOMIX_BARRIO_URLS = {b: ROOMIX_URL_TEMPLATE.format(slug=d["slug"]) for b, d in BARRIOS.items()}
+
+# URLs extra de Roomix con el parser genérico (opcional):
 ROOMIX_URLS = [
-    # "https://roomix.ai/api/....",
-    # {"url": "https://roomix.ai/api/....", "barrio": "Villa Urquiza"},
+    # "https://roomix.ai/buscar/alquilar/departamentos/en-villa-urquiza/2-ambientes",
 ]
 
 # ---------------------------------------------------------------------------
@@ -94,12 +98,18 @@ ROOMIX_URLS = [
 #                    "headers": {},               # opcional: headers extra
 #                    "modo": "auto"}              # auto | requests | stealth
 # ---------------------------------------------------------------------------
+LIDERPROP_URL_TEMPLATE = (
+    "https://liderprop.com/es-ar/propiedades/alquiler/argentina--capital-federal--{slug}/?page=1"
+)
 URLS_INMOBILIARIAS = [
-    # {"nombre": "Bonillo", "url": "https://..."},
-    # {"nombre": "Magister", "url": "https://..."},
-    # {"nombre": "Civile", "url": "https://..."},
-    # {"nombre": "López Delgado", "url": "https://..."},
-    # {"nombre": "Jakim", "url": "https://..."},
+    # Lincoln Negocios Inmobiliarios (web propia, Tokko). Trae todos sus alquileres: el filtro deja solo los barrios objetivo.
+    {"nombre": "Lincoln", "url": "https://www.lincolnpropiedades.com.ar/Alquiler"},
+    # Liderprop: red de inmobiliarias de barrio, una búsqueda por barrio.
+    *[
+        {"nombre": "Liderprop", "url": LIDERPROP_URL_TEMPLATE.format(slug=d["slug"]), "barrio": b}
+        for b, d in BARRIOS.items()
+    ],
+    # Para sumar otra inmobiliaria: {"nombre": "Nombre", "url": "https://...búsqueda de alquileres..."},
 ]
 
 # ---------------------------------------------------------------------------
@@ -122,7 +132,7 @@ DELAY_MIN = 1.2          # segundos entre requests al mismo portal
 DELAY_MAX = 3.5
 TIMEOUT = 25
 MAX_FALLOS_CONSECUTIVOS = 3     # si un portal bloquea N barrios seguidos, se abandona en esta corrida
-MAX_DETALLES_POR_CORRIDA = 25   # fichas que se abren para leer descripción completa
+MAX_DETALLES_POR_CORRIDA = 40   # fichas que se abren para leer descripción completa
 MAX_ALERTAS_POR_CORRIDA = 30    # el resto queda para la próxima corrida (no se pierde)
 NOTIFICAR_ERRORES = False       # True: manda a Telegram un resumen cuando falla un portal
 

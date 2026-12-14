@@ -147,12 +147,23 @@ def es_venta(texto_norm: str) -> bool:
 
 
 def tipo_excluido(titulo_norm: str) -> str:
+    """titulo_norm puede incluir el slug de la URL (ej. 'local en alquiler en villa devoto')."""
     if DEPTO_RE.search(titulo_norm):
         return ""
     for tipo in config.TIPOS_EXCLUIDOS_EN_TITULO:
-        if re.match(rf"{re.escape(tipo)}\b", titulo_norm):
+        if re.search(rf"\b{re.escape(tipo)}\b", titulo_norm):
             return tipo
     return ""
+
+
+def _slug_url(url: str) -> str:
+    """'https://x.com/p/123-Local-en-Alquiler-en-...' -> 'p 123 local en alquiler en ...'"""
+    from urllib.parse import urlparse
+    try:
+        path = urlparse(url).path
+    except ValueError:
+        return ""
+    return normalizar_texto(re.sub(r"[-_/.]+", " ", path))
 
 
 # ---------------------------------------------------------------------------
@@ -175,7 +186,7 @@ def evaluar(listing) -> Resultado:
     titulo = normalizar_texto(listing.titulo)
 
     if not listing.prefiltrado_portal:
-        tipo = tipo_excluido(titulo)
+        tipo = tipo_excluido(f"{titulo} {_slug_url(listing.url)}")
         if tipo:
             return Resultado(False, "tipo", f"no es departamento ({tipo})")
         if es_venta(texto):

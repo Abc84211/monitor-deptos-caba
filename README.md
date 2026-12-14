@@ -1,6 +1,7 @@
 # Monitor de deptos nuevos en alquiler: CABA (zona noroeste)
 
-Revisa Mercado Libre, Argenprop, Zonaprop, Roomix e inmobiliarias de barrio cada 15 minutos
+Revisa Mercado Libre, Roomix (que agrupa los avisos de Zonaprop, Argenprop e inmobiliarias), Zonaprop, Argenprop,
+Liderprop (red de inmobiliarias de barrio) y Lincoln Propiedades cada 15 minutos
 (de lunes a sábado, de 9 a 20 hs de Argentina) y te manda una **notificación push al celular** (app ntfy,
 sin cuenta ni contraseña) por cada uno de los departamentos nuevos (a estrenar o de hasta 10 años) en Villa del Parque, Villa Devoto,
 Villa Pueyrredón, Saavedra, Villa Urquiza, Coghlan, Versalles, Villa Real y Monte Castro.
@@ -100,7 +101,17 @@ solo llegan los nuevos.
 - **Deduplicación:** `vistos.json` guarda `portal:id` y el link normalizado (sin parámetros de
   tracking). Un aviso que ya se alertó o se descartó no vuelve a aparecer.
 
-## Limitaciones a tener en cuenta (probado el 14/12/2026)
+## Fuentes y cobertura (probado el 14/12/2026)
+
+| Fuente | Qué trae | Desde GitHub |
+|---|---|---|
+| Roomix | Avisos de **Zonaprop + Argenprop + inmobiliarias**, ordenados por más recientes; la ficha trae antigüedad y cochera | se verifica en cada corrida |
+| Mercado Libre | Listado web por barrio | ✅ 349 avisos |
+| Liderprop | Red de inmobiliarias de barrio, una búsqueda por barrio | se verifica en cada corrida |
+| Lincoln Propiedades | Web propia (Tokko), todos sus alquileres | se verifica en cada corrida |
+| Zonaprop / Argenprop directo | Bloquean IPs de datacenter (403 / 405) | ❌ cubiertos vía Roomix |
+
+## Limitaciones a tener en cuenta
 
 - **Zonaprop:** funciona. Con `curl_cffi` devolvió 30 avisos por barrio, y la URL filtrada quedó confirmada
   ("Departamentos más recientes hasta 10 años en alquiler en Coghlan"). Desde las IPs de GitHub
