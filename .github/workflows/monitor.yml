@@ -1,0 +1,64 @@
+name: Monitor deptos CABA
+
+on:
+  schedule:
+    # GitHub usa UTC. Argentina = UTC-3 => 09:00–20:00 ART = 12:00–23:00 UTC.
+    # Lunes a sábado (1-6), cada 15 minutos de 12:00 a 22:45 UTC (09:00–19:45 ART)
+    - cron: "*/15 12-22 * * 1-6"
+    # ...y la corrida de las 20:00 ART exactas (23:00 UTC)
+    - cron: "0 23 * * 1-6"
+  workflow_dispatch: {}   # botón "Run workflow" para probar a mano
+
+permissions:
+  contents: write         # necesario para commitear vistos.json
+
+concurrency:
+  group: monitor-deptos
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar monitor
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}             # opcional: pisa el canal de config.py
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}             # opcional: email además del push
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DESTINATARIO_EMAIL: ${{ secrets.DESTINATARIO_EMAIL }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}         # opcional (API oficial ML)
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }} # opcional (API oficial ML)
+          ML_ACCESS_TOKEN: ${{ secrets.ML_ACCESS_TOKEN }}   # opcional (alternativa a las dos de arriba)
+          ROOMIX_AUTH: ${{ secrets.ROOMIX_AUTH }}           # opcional
+        run: python main.py
+
+      - name: Commit de vistos.json
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vistos.json
+          if git diff --staged --quiet; then
+            echo "vistos.json sin cambios"
+            exit 0
+          fi
+          git commit -m "chore: actualizar vistos.json [skip ci]"
+          for intento in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "Push falló (intento $intento), reintento..."
+            sleep 5
+          done
+          exit 1
