@@ -129,8 +129,9 @@ def main() -> int:
     sembrados_ahora = {}
     if sembrar:
         for item in unicos:
-            if item.portal not in historial.sembrados:
-                sembrados_ahora.setdefault(item.portal, []).append(item)
+            grupo = f"{item.portal} | {item.barrio}" if item.barrio else item.portal
+            if grupo not in historial.sembrados:
+                sembrados_ahora.setdefault(grupo, []).append(item)
         for portal, items in sembrados_ahora.items():
             for item in items:
                 historial.marcar(item)

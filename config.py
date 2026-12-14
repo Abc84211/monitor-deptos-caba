@@ -79,7 +79,7 @@ ZONAPROP_URLS = {b: ZONAPROP_URL_TEMPLATE.format(slug=d["slug"]) for b, d in BAR
 # (se manda como header Authorization).
 # ---------------------------------------------------------------------------
 # Búsquedas por barrio (Roomix agrega Zonaprop + Argenprop + inmobiliarias):
-ROOMIX_URL_TEMPLATE = "https://roomix.ai/buscar/alquilar/departamentos/en-{slug}"
+ROOMIX_URL_TEMPLATE = "https://roomix.ai/buscar/alquilar/departamentos/en-{slug}/hasta-10-anos"
 ROOMIX_BARRIO_URLS = {b: ROOMIX_URL_TEMPLATE.format(slug=d["slug"]) for b, d in BARRIOS.items()}
 
 # URLs extra de Roomix con el parser genérico (opcional):

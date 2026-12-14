@@ -846,7 +846,8 @@ def _roomix_barrio(http, barrio, url):
             precio=f"{moneda} {_fmt_num(it.get('price'))}" if it.get("price") else "",
             expensas=f"$ {_fmt_num(expensas)}" if expensas else "",
             direccion=it.get("location_address") or "", descripcion=detalles,
-            prefiltrado_portal=True, modo_http="stealth", referer=url,
+            prefiltrado_portal=True, filtro_antiguedad_portal="hasta-10-anos" in url,
+            modo_http="stealth", referer=url,
         ))
     return res
 
