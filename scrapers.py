@@ -269,8 +269,9 @@ def _dedupe(listings):
     return out
 
 
-def _por_barrio(portal, urls, fn):
-    resultados, errores, consecutivos = [], [], 0
+def _por_barrio(portal, urls, fn, reintento_pausa=0):
+    """reintento_pausa > 0: los barrios bloqueados se reintentan una vez al final, tras esa pausa (seg)."""
+    resultados, errores, consecutivos, fallidos = [], [], 0, {}
     for barrio, url in urls.items():
         try:
             items = fn(barrio, url)
@@ -282,13 +283,25 @@ def _por_barrio(portal, urls, fn):
             resultados.extend(items)
         except Exception as e:  # noqa: BLE001
             errores.append(f"{barrio}: {e}")
+            fallidos[barrio] = url
             consecutivos += 1
             log.warning("%s | %s falló: %s", portal, barrio, e)
             if consecutivos >= config.MAX_FALLOS_CONSECUTIVOS and not resultados:
                 raise RuntimeError(
                     f"{portal}: {consecutivos} bloqueos seguidos, se abandona esta corrida ({errores[-1]})"
                 ) from e
-    if errores and len(errores) == len(urls):
+    if fallidos and reintento_pausa and resultados:
+        log.info("%s: reintento %d barrios bloqueados en %ds", portal, len(fallidos), reintento_pausa)
+        time.sleep(reintento_pausa)
+        for barrio, url in fallidos.items():
+            try:
+                items = fn(barrio, url)
+                log.info("%s | %s (reintento): %d avisos", portal, barrio, len(items))
+                resultados.extend(items)
+            except Exception as e:  # noqa: BLE001
+                log.warning("%s | %s (reintento) falló: %s", portal, barrio, e)
+                time.sleep(reintento_pausa / 2)
+    if errores and len(errores) == len(urls) and not resultados:
         raise RuntimeError(f"{portal}: fallaron todas las búsquedas ({errores[0]})")
     return resultados
 
@@ -841,7 +854,8 @@ def _roomix_barrio(http, barrio, url):
 def scrape_roomix(http: HttpClient):
     res = []
     if config.ROOMIX_BARRIO_URLS:
-        res.extend(_por_barrio("Roomix", config.ROOMIX_BARRIO_URLS, lambda b, u: _roomix_barrio(http, b, u)))
+        res.extend(_por_barrio("Roomix", config.ROOMIX_BARRIO_URLS, lambda b, u: _roomix_barrio(http, b, u),
+                               reintento_pausa=20))
     if config.ROOMIX_URLS:
         headers = {}
         auth = os.getenv("ROOMIX_AUTH", "").strip()
