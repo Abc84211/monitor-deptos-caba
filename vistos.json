@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-17T21:55:16-03:00",
+ "actualizado": "2026-12-17T22:58:51-03:00",
  "sembrados": [
   "Inmobiliaria Lincoln",
   "Mercado Libre",
@@ -822,6 +822,7 @@
   "roomix:8a308b77-7c21-4193-aa84-6d1e92700fa2": "2026-12-14T10:47:23-03:00",
   "roomix:8a31fc9b-7135-4e18-bb0f-4568993fa051": "2026-12-15T08:00:25-03:00",
   "roomix:8a8f9a1c-5dc8-4bf9-839e-03d68f20c5c3": "2026-12-15T08:00:25-03:00",
+  "roomix:8babeffc-aa5c-4447-9007-eb3455ad4f74": "2026-12-17T22:58:51-03:00",
   "roomix:8bb89a4f-7d06-477a-b8d2-537c2ab21766": "2026-12-16T17:37:21-03:00",
   "roomix:8c635e79-770b-4ebf-926a-a6ff51dd7ef9": "2026-12-14T10:47:23-03:00",
   "roomix:8c7d5515-9282-4fa0-95f8-bb3071a89a37": "2026-12-16T17:37:21-03:00",
@@ -829,6 +830,7 @@
   "roomix:8cee11eb-fc0d-4d59-b712-cdac15d0220b": "2026-12-14T10:47:23-03:00",
   "roomix:8db3b056-265d-4adb-93b9-511033855cd9": "2026-12-15T08:00:25-03:00",
   "roomix:8e77ab2a-35be-4bbe-91cb-64fc1a194666": "2026-12-16T17:37:21-03:00",
+  "roomix:8e9cd905-f72e-4975-906a-203a2339b24f": "2026-12-17T22:58:51-03:00",
   "roomix:8ea99a39-aa56-47e6-aabb-37c3fa50c1e9": "2026-12-15T08:00:25-03:00",
   "roomix:8f81b925-fb09-4f3c-a9ec-ca0b34e232c5": "2026-12-15T08:00:25-03:00",
   "roomix:9035d35a-df3b-4c26-b206-c62392c8876b": "2026-12-15T08:00:25-03:00",
@@ -1606,6 +1608,7 @@
   "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-65b3c677": "2026-12-15T08:00:25-03:00",
   "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-8114e3bd": "2026-12-15T08:00:25-03:00",
   "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-89817587": "2026-12-15T08:00:25-03:00",
+  "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-8babeffc": "2026-12-17T22:58:51-03:00",
   "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-8db3b056": "2026-12-15T08:00:25-03:00",
   "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-8f81b925": "2026-12-15T08:00:25-03:00",
   "url:https://roomix.ai/propiedad/departamento-1-ambientes-saavedra-956ecefe": "2026-12-15T08:00:25-03:00",
@@ -1789,6 +1792,7 @@
   "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-631007a8": "2026-12-16T02:28:35-03:00",
   "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-8826ffef": "2026-12-16T02:28:35-03:00",
   "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-8a8f9a1c": "2026-12-15T08:00:25-03:00",
+  "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-8e9cd905": "2026-12-17T22:58:51-03:00",
   "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-92722b9e": "2026-12-16T22:40:54-03:00",
   "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-94e3e7e6": "2026-12-15T08:00:25-03:00",
   "url:https://roomix.ai/propiedad/departamento-2-ambientes-saavedra-a9f9f5b7": "2026-12-15T08:00:25-03:00",
@@ -2116,6 +2120,9 @@
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto-2amb.-balcon-villa-urquiza.-60959996.html": "2026-12-16T22:38:07-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto-3-amb-balcon-aterrazado-villa-del-60984749.html": "2026-12-17T21:55:16-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto-3-amb-con-balcon-en-villa-devoto-60972154.html": "2026-12-16T22:38:07-03:00",
+  "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto-monoambiente-apto-prof-v.-devoto-60985276.html": "2026-12-17T22:58:51-03:00",
+  "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto-monoambiente-apto-prof-v.-devoto-60985277.html": "2026-12-17T22:58:51-03:00",
+  "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto-monoambiente-apto-prof-v.-devoto-60985278.html": "2026-12-17T22:58:51-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-depto.-2-ambientes-escritorio-versalles-60976362.html": "2026-12-17T00:03:53-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-dpto-2-amb.-excel-ubicacion-monte-castro-60960933.html": "2026-12-16T22:38:07-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclapin-alquiler-dpto.-2-amb.-barrio-monte-castro-60958642.html": "2026-12-16T07:10:31-03:00",
@@ -2366,6 +2373,7 @@
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-espectacular-departamento-en-barrio-de-versalles!-60315574.html": "2026-12-16T22:38:07-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-este-departamento-es-impecable-en-el-barrio-mas-lindo-60930764.html": "2026-12-16T17:34:18-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-exclusivo-departamento-de-4-ambientes-en-alquiler-en-60969584.html": "2026-12-16T22:38:07-03:00",
+  "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-habitacion-en-casa-de-familia-60985142.html": "2026-12-17T22:58:51-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-impecable-monoambiente-ubicado-en-el-barrio-de-villa-60849330.html": "2026-12-17T14:26:48-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-luminoso-3-ambientes-amoblado-y-temporal-60921179.html": "2026-12-15T08:00:25-03:00",
   "url:https://zonaprop.com.ar/propiedades/clasificado/alclappa-monoambiente-amueblado-luminoso-silencioso-60861575.html": "2026-12-16T22:40:54-03:00",
@@ -2697,6 +2705,10 @@
   "zonaprop:60983994": "2026-12-17T21:55:16-03:00",
   "zonaprop:60984103": "2026-12-17T18:27:46-03:00",
   "zonaprop:60984196": "2026-12-17T21:53:17-03:00",
-  "zonaprop:60984749": "2026-12-17T21:55:16-03:00"
+  "zonaprop:60984749": "2026-12-17T21:55:16-03:00",
+  "zonaprop:60985142": "2026-12-17T22:58:51-03:00",
+  "zonaprop:60985276": "2026-12-17T22:58:51-03:00",
+  "zonaprop:60985277": "2026-12-17T22:58:51-03:00",
+  "zonaprop:60985278": "2026-12-17T22:58:51-03:00"
  }
 }
